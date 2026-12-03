@@ -94,6 +94,8 @@ media queries because they can't read custom properties.
 | `.link-list` / `.link-card` / `.link-card-title` | Linked cards for events and wishlists |
 | `.member-list` / `.member` | Member rows with an optional compact "Manage" menu (`.member-actions` details, `.member-menu`) |
 | `details[data-menu]` | Dropdown menu: closes on outside click or Escape (`assets/app.js`) |
+| `.page-progress` | Top loading bar in `base.html`; shows after 150ms while `html[data-busy]` (HTMX request or page load, set by `assets/app.js`) |
+| `button[aria-busy="true"]` | Button whose request is running: disabled, spinner after the label. Set automatically by `app.js` for the clicked/submitting button; skipped for fields (username check, auto-fill) |
 | `.visually-hidden` | Text for screen readers only, e.g. the member name in "Manage" |
 | `.brand` | Wordmark text |
 | `.site-header` / `.site-nav` | Site header and signed-in nav. Current link is underlined |
