@@ -443,8 +443,37 @@ details form, .form-gap { margin-top: var(--space-4); }
   .wishlist-gifts > h2:first-child { margin-top: 0; }
 }
 
+/* ---------- Loading (app.js) ---------- */
+/* Top bar while a request or page load runs. Waits 150ms so quick responses don't flash it. */
+.page-progress {
+  position: fixed; inset: 0 0 auto; z-index: 100; height: 4px; overflow: hidden;
+  visibility: hidden; pointer-events: none;
+}
+.page-progress::before {
+  content: ""; display: block; width: 40%; height: 100%;
+  background: var(--color-primary); border-radius: var(--radius-pill);
+  animation: page-progress 1.2s ease-in-out infinite paused;
+}
+html[data-busy] { cursor: progress; }
+html[data-busy] .page-progress { visibility: visible; transition: visibility 0s 150ms; }
+html[data-busy] .page-progress::before { animation-play-state: running; }
+@keyframes page-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+/* The button that started the request: disabled, with a spinner after its label. */
+button[aria-busy="true"] { cursor: progress; }
+button[aria-busy="true"]::after {
+  content: ""; flex: none; width: 1em; height: 1em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  /* No sliding: a full, still bar. */
+  .page-progress::before { width: 100%; }
 }
 
 /* ---------- Events ---------- */

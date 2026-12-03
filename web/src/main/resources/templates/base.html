@@ -18,6 +18,8 @@
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
+  {! Loading bar: shown while a request or page load runs (app.js sets html[data-busy]). !}
+  <div class="page-progress" aria-hidden="true"></div>
   {! Signed-in pages override with {#header}{#appheader nav=true current='…' /}{/header}. !}
   {#insert header}{#appheader /}{/}
   {! Width: page-narrow (default, forms) or page-wide (dashboards). See docs/DESIGN.md. !}
